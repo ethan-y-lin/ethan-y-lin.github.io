@@ -29,9 +29,11 @@ const {
   tags = [],
   links = [],
 } = Astro.props;
+
+const arxivLink = links.find((link) => /^https?:\/\/arxiv\.org\//.test(link.href));
 ---
 
-<article class="research-card group overflow-hidden transition">
+<article class:list={["research-card group", { "research-card-clickable": arxivLink }]}>
   <div
     class:list={[
       image
@@ -54,37 +56,12 @@ const {
 
     <div class="min-w-0 space-y-2.5 py-1 md:pr-3">
       <div class="space-y-2">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          {venue && (
-            <span
-              class:list={[
-                "research-venue",
-              ]}
-            >
-              {venue}
-            </span>
-          )}
-
-          {year && (
-            <span class="text-neutral-500 dark:text-neutral-400">
-              {year}
-            </span>
-          )}
-        {awards.length > 0 && (
-            <div class="flex flex-wrap items-center gap-1.5">
-            {awards.map((award) => (
-                <span
-                    class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-300"
-                >
-                    {award}
-                </span>
-            ))}
-            </div>
-        )}
-        </div>
-
         <h2 class="research-title">
-          {title}
+          {arxivLink ? (
+            <a class="research-card-target" href={arxivLink.href} target="_blank" rel="noreferrer">
+              {title}
+            </a>
+          ) : title}
         </h2>
 
         {
@@ -105,6 +82,25 @@ const {
             </p>
           )
         }
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          {(venue || year) && (
+            <span class="research-venue">
+              {[venue, year].filter(Boolean).join(" ")}
+            </span>
+          )}
+        {awards.length > 0 && (
+            <div class="flex flex-wrap items-center gap-1.5">
+            {awards.map((award) => (
+                <span
+                    class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-300"
+                >
+                    {award}
+                </span>
+            ))}
+            </div>
+        )}
+        </div>
 
         {description && (
           <p class="text-sm leading-6 text-neutral-600 dark:text-neutral-300">
@@ -128,7 +124,9 @@ const {
       {
         links.length > 0 && (
           <div class="flex flex-wrap gap-2 text-sm">
-            {links.map((link) => (
+            {links.map((link, index) => (
+              <span class="inline-flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true">/</span>}
               <a
                 href={link.href}
                 class="research-link"
@@ -137,6 +135,7 @@ const {
               >
                 {link.label}
               </a>
+              </span>
             ))}
           </div>
         )

@@ -54,15 +54,12 @@ const hasHiddenItems = items.length > initialCount;
                       class="news-inline-link"
                       target={linkHref.startsWith("http") ? "_blank" : undefined}
                       rel={linkHref.startsWith("http") ? "noreferrer" : undefined}
-                    >
-                      {item.linkText}
-                    </a>
+                    >{item.linkText}</a>
                     {item.text.slice(linkIndex + (item.linkText?.length ?? 0))}
                   </>
                 ) : item.href ? (
                   <a
                     href={item.href}
-                    class="underline underline-offset-4 hover:text-neutral-950 dark:hover:text-white"
                   >
                     {item.text}
                   </a>

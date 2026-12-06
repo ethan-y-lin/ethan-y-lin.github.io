@@ -6,10 +6,16 @@ import ResearchCard from "../components/ResearchCard.astro";
 import TeachingItem from "../components/TeachingItem.astro";
 import AwardsSection from "../components/AwardsSection.astro";
 const news = [
-//  {
-//     date: "Sep 2026",
-//     text: "Starting PhD at Caltech.",
-//   },
+	{
+		date: "Dec 2026",
+		text: "Presenting AgentSSL at NeurIPS 2026 in Sydney.",
+		linkText: "AgentSSL",
+		href: "https://codiscovery.ai/agentssl/"
+	},
+	{
+		date: "Sep 2026",
+		text: "Started PhD at Caltech.",
+	},
 	{
 	date: "Jun 2026",
 	text: "Joined the BeeryLab at MIT as a visiting researcher.",
@@ -20,7 +26,7 @@ const news = [
     date: "Jun 2026",
     text: "Presenting Simple Agents at CVPR 2026.",
     linkText: "Simple Agents",
-    href: "https://arxiv.org/abs/2512.06006",
+    href: "https://xuefei-wang.github.io/simple-agent-opt/",
   },
   {
     date: "May 2026",
@@ -40,25 +46,27 @@ const publications = [
 	selected: true,
 	description:"",
 	authors: ["E. Lin*", "A. Sarkar*", "Z. Liu", "K. Branson", "J. J. Sun"],
-    venue: "LM4Sci @ COLM + In Submission to NeurIPS",
+    venue: "NeurIPS",
     year: "2026",
 	image: "/images/publication-figures/agentssl.png",
 	imageAlt: "AgentSSL Figure 1",
-    links: [
-      { label: "Coming Soon!", href: "#" }
-    ],
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2611.17323" },
+			{ label: "Project Page", href: "https://codiscovery.ai/agentssl/" },
+			{ label: "Code (Coming Soon!)", href: "" },
+		   ],
   },
   {
     title: "A case study of evaluating AI agents on a neuroscience data-to-discovery pipeline",
 	description:"",
-	selected: false,
+	selected: true,
 	authors: ["K. A. Horstmann", "E. Lin", "A. A. Robie", "J. J. Sun", "K. Branson"],
 	image: "/images/publication-figures/fly_opt.png",
 	imageAlt: "FlyOpt Figure 1",
     venue: "COLM",
     year: "2026",
     links: [
-      { label: "Paper", href: "https://arxiv.org/abs/2606.07718" }
+      { label: "arXiv", href: "https://arxiv.org/abs/2606.07718" },
+	  { label: "Code", href: "https://github.com/kaihorstmann/neuro-d2d-eval}"}
     ],
   },
   {
@@ -70,10 +78,10 @@ const publications = [
 	awards: ["Oral"],
 	image: "/images/publication-figures/wildfin.png",
 	imageAlt: "WildFin Figure 1",
-    venue: "Workshop on Marine Vision @ ECCV",
+    venue: "Marine Vision @ ECCV",
     year: "2026",
     links: [
-      { label: "Paper", href: "https://arxiv.org/abs/2608.21281" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2608.21281" },
 	  { label: "Project Page", href: "https://team-wildfin.github.io" },
     ],
   },
@@ -87,7 +95,7 @@ const publications = [
 	imageAlt: "Simple Agents Figure 1",
     venue: "CVPR",
     year: "2026",
-    links: [{ label: "Paper", href: "https://arxiv.org/abs/2512.06006" },
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2512.06006" },
 			{ label: "Project Page", href: "https://xuefei-wang.github.io/simple-agent-opt/" },
 			{ label: "Code", href: "https://github.com/xuefei-wang/simple-agent-opt" },
 		   ],
@@ -102,7 +110,7 @@ const publications = [
     authors: ["E. Lin", "L. Zhao", "A. Sehgal", "J. J. Sun"],
     venue: "VisCon @ CVPR",
     year: "2025",
-    links: [{ label: "Paper", href: "https://arxiv.org/abs/2507.03542" },
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2507.03542" },
 			{ label: "Project Page", href: "https://ethan-y-lin.github.io/beyond-accuracy-project-page/" },
 			{ label: "Code", href: "https://github.com/ethan-y-lin/beyond-accuracy" },
 		   ],
@@ -156,7 +164,7 @@ const awards = [
   <div class="page-content">
     <HeaderCard
       name="Ethan Lin"
-      title="Incoming CMS PhD Student at Caltech"
+      title="CS PhD Student at Caltech"
       affiliation=""
       location=""
       photo="/images/bio_photo.png"
@@ -170,16 +178,17 @@ const awards = [
       ]}
     >
     <p class="profile-bio">
-		I am an incoming CMS PhD student at Caltech advised by
+		I'm a first-year PhD student at Caltech advised by
 		<a
 		  href="https://www.yisongyue.com/"
 		  class="profile-bio-link"
 		  target="_blank"
 		  rel="noreferrer"
-		>
-		  Yisong Yue
-		</a>. I'm broadly interested in AI for scientific discovery, currently focused on
-		leveraging agents for automating bottlenecks in scientific analysis pipelines.
+		>Yisong Yue</a>. I'm broadly interested in AI for scientific discovery, currently focused on
+		leveraging agents and foundation models for automating bottlenecks in scientific analysis pipelines.
+	  </p>
+
+	  <p class="profile-bio">
 		Previously, I received my B.S. in Computer Science at Cornell University,
 		where I was fortunate to be advised by
 		<a
@@ -187,10 +196,7 @@ const awards = [
 		  class="profile-bio-link"
 		  target="_blank"
 		  rel="noreferrer"
-		>
-		  Jennifer J. Sun
-		</a>.
-
+		>Jennifer J. Sun</a>.
 	  </p>
 	</HeaderCard>
     <NewsList items={news} />
@@ -201,9 +207,8 @@ const awards = [
 			<h2 class="section-title">
 			  Publications
 			</h2>
-			<p class="section-description">
-			  Selected papers and ongoing research.
-			</p>
+			<!-- <p class="section-description">
+			</p> -->
 		  </div>
 	  
 		  {publications.some((pub) => !pub.selected) && (

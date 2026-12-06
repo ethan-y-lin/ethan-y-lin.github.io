@@ -53,7 +53,7 @@ const {
 
       <h2 class="text-xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
         {href ? (
-          <a href={href} class="hover:text-neutral-950 dark:hover:text-white">
+          <a href={href}>
             {title}
           </a>
         ) : (
@@ -81,7 +81,7 @@ const {
         {href && (
           <a
             href={href}
-            class="font-medium text-neutral-900 underline underline-offset-4 hover:text-neutral-950 dark:text-neutral-100 dark:hover:text-white"
+            class="font-medium"
           >
             View project
           </a>
@@ -90,7 +90,6 @@ const {
         {links.map((link) => (
           <a
             href={link.href}
-            class="text-neutral-500 underline underline-offset-4 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
             target={link.href.startsWith("http") ? "_blank" : undefined}
             rel={link.href.startsWith("http") ? "noreferrer" : undefined}
           >

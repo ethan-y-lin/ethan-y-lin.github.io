@@ -2,6 +2,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Enlarge body copy while preserving heading sizes and layout spacing. */
+@theme {
+  --text-xs: 0.9075rem;
+  --text-sm: 1.05875rem;
+}
+
 :root {
   color-scheme: light;
   --paper: #ffffff;
@@ -27,7 +33,9 @@ html {
 }
 
 body {
-  font-family: Avenir, sans-serif;
+  font-weight: 300;
+  font-size: 1.21rem;
+  font-family: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   background: var(--paper);
   color: var(--ink);
 }
@@ -36,50 +44,42 @@ body {
   width: 100%;
   max-width: 64rem;
   margin-inline: auto;
-  padding-inline: 1.5rem;
-  padding-top: 64px;
+  padding-inline: 1rem;
+  padding-top: 40px;
   padding-bottom: 10px;
 }
 
 .site-footer {
   width: 100%;
   max-width: 64rem;
-  margin: 2rem auto 0;
-  padding: 1rem 1.5rem 1.5rem;
+  margin: 1.25rem auto 0;
+  padding: 0.75rem 1rem 1rem;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: 0.983125rem;
 }
 
 .page-content {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.25rem;
 }
 
 .profile-bio {
   max-width: 48rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1.05875rem;
   line-height: 1.75rem;
 }
 
+.profile-bio + .profile-bio {
+  margin-top: 1rem;
+}
+
 .profile-bio-link {
-  color: var(--accent);
   font-weight: 500;
-  text-decoration: underline;
 }
 
-.profile-bio-link:hover {
-  color: var(--ink);
-}
-
-.news-inline-link {
-  color: var(--accent);
-  text-decoration: underline;
-  transition: color 150ms ease;
-}
-
-.news-inline-link:hover {
+.profile-icon-link {
   color: var(--ink);
 }
 
@@ -109,7 +109,7 @@ body {
 
 .publication-item.is-open {
   grid-template-rows: 1fr;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   opacity: 1;
   transform: translateY(0);
 }
@@ -148,13 +148,13 @@ body {
 .section-description {
   margin-top: 0.25rem;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 1.089rem;
 }
 
 .section-toggle {
   flex-shrink: 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1.05875rem;
   font-weight: 500;
   text-decoration: underline;
   transition: color 150ms ease;
@@ -165,23 +165,64 @@ body {
 }
 
 .research-link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  color: var(--ink);
-  font-weight: 400;
-  text-decoration: underline;
-  transition: color 150ms ease;
-}
-
-.research-link:hover {
-  color: var(--accent);
+  font-weight: 300;
 }
 
 .research-card {
+  position: relative;
+  margin-inline: 0.5rem;
+  margin-top: 0.5rem;
   padding-left: 0;
   margin-bottom: 0.1rem;
   padding-bottom: 0.5rem;
   box-shadow: inset 0 -12px 12px -16px color-mix(in srgb, var(--ink) 10%, transparent);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.research-card-target {
+  color: inherit;
+}
+
+.research-card-target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.research-card-clickable:focus-within {
+  transform: scale(1.01);
+  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+}
+
+.research-card-target:focus-visible {
+  outline: none;
+}
+
+.research-card-target:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .research-card-clickable:hover {
+    transform: scale(1.01);
+    background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-card-clickable {
+    transition: none;
+  }
+
+  .research-card-clickable:hover,
+  .research-card-clickable:focus-within {
+    transform: none;
+  }
 }
 
 .research-title {
@@ -195,9 +236,9 @@ body {
 .research-venue {
   display: inline-flex;
   align-items: center;
-  color: var(--accent);
-  font-size: 0.85rem;
-  font-weight: 450;
+  color: var(--ink);
+  font-size: 1.0285rem;
+  font-weight: 600;
   line-height: 1.25rem;
 }
 
@@ -210,15 +251,13 @@ body {
 .profile-title {
   margin-top: 0.25rem;
   color: var(--accent);
-  font-size: 1.125rem;
+  font-size: 1.36125rem;
   line-height: 1.75rem;
-  font-family: Avenir, serif;
 }
 
 .teaching-course {
   overflow: hidden;
   color: var(--ink);
-  font-family: Avenir, "Avenir Next", "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   text-overflow: ellipsis;
@@ -226,7 +265,7 @@ body {
 }
 
 .teaching-item {
-  padding: 0.625rem 0 0.625rem 1rem;
+  padding: 0.5rem 0 0.5rem 0.5rem;
 }
 
 .teaching-row {
@@ -238,14 +277,14 @@ body {
 
 .teaching-meta {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1.05875rem;
   white-space: nowrap;
 }
 
 .teaching-description {
   margin-top: 0.75rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1.05875rem;
   line-height: 1.5rem;
 }
 
@@ -255,7 +294,7 @@ body {
 
 .awards-list ul {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1.05875rem;
 }
 
 .award-item {
@@ -264,7 +303,7 @@ body {
   align-items: center;
   column-gap: 1rem;
   row-gap: 0.25rem;
-  padding: 0.625rem 0 0.625rem 1rem;
+  padding: 0.5rem 0 0.5rem 0.5rem;
   border-bottom: 0;
 }
 
@@ -275,48 +314,41 @@ body {
 .award-name,
 .award-title,
 .award-link {
+  font-size: 1.21rem;
+  font-weight: 300;
+}
+
+.award-name,
+.award-title {
   color: var(--ink);
-  font-family: Avenir, "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
 }
 
 .award-year {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1.05875rem;
   white-space: nowrap;
-}
-
-.award-link {
-  text-decoration: underline;
-}
-
-.award-link:hover {
-  color: var(--accent);
-}
-
-h1,
-h2,
-h3 {
-  font-family: Georgia, Baskerville, "Times New Roman", serif;
 }
 
 ::selection {
   background: color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
-a,
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 button {
   text-underline-offset: 0.25em;
 }
 
 @media (min-width: 48rem) {
   .site-main {
-    padding-inline: 2.5rem;
+    padding-inline: 1.5rem;
   }
 
   .site-footer {
-    padding-inline: 2.5rem;
+    padding-inline: 1.5rem;
   }
 
   .teaching-row {
